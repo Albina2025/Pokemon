@@ -1,23 +1,32 @@
-import logo from './logo.svg';
+import React, { useState} from 'react';
 import './App.css';
+import {  Routes, Route } from 'react-router-dom';
+import { MainPage } from './pages/MainPage';
+import About from './pages/About/About';
+import { PokemonInfo } from './pages/PokemonInfo';
+import { Link } from 'react-router-dom';
 
-function App() {
+const App = () => {
+  const [ theme, setTheme ] = useState('dark');
+  const toogleTheme = () => {
+    const newTheme = theme === 'dark' ? 'light' : 'dark'
+    setTheme(newTheme)
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className={`app ${theme}`}>
+       <button onClick={toogleTheme} 
+        className='button'>
+        Change Theme
+      </button>
+      <Link to={'/pokemon'}>
+      <button>Pokemon</button>
+      </Link>
+          <Routes>
+            <Route path="/" element={<MainPage />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/pokemon/:id" element={<PokemonInfo />} />
+          </Routes>
     </div>
   );
 }
